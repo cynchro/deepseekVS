@@ -1,0 +1,178 @@
+{
+  "name": "deepseekcli",
+  "displayName": "DeepSeek CLI",
+  "description": "Integración de deep CLI en VS Code y Cursor",
+  "version": "0.2.0",
+  "publisher": "cynchro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cynchro/deepseekCLI"
+  },
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "AI"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "deepseek-sidebar",
+          "title": "DeepSeek",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "deepseek-sidebar": [
+        {
+          "type": "webview",
+          "id": "deepseek.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "deep.askSelection",
+        "title": "DeepSeek: Enviar selección al chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "deep.repl",
+        "title": "DeepSeek: Abrir REPL interactivo",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "deep.build",
+        "title": "DeepSeek: Build — generar proyecto",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "deep.ask",
+        "title": "DeepSeek: Ask — hacer una pregunta",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "deep.update",
+        "title": "DeepSeek: Update — modificar proyecto actual",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "deep.fix",
+        "title": "DeepSeek: Fix — corregir proyecto actual",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "deep.balance",
+        "title": "DeepSeek: Balance — ver crédito",
+        "icon": "$(credit-card)"
+      },
+      {
+        "command": "deep.history",
+        "title": "DeepSeek: History — ver experiencias",
+        "icon": "$(history)"
+      },
+      {
+        "command": "deep.show",
+        "title": "DeepSeek: Show — info del proyecto actual",
+        "icon": "$(info)"
+      },
+      {
+        "command": "deep.doctor",
+        "title": "DeepSeek: Doctor — diagnóstico",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "deep.setKey",
+        "title": "DeepSeek: Configurar API Key",
+        "icon": "$(key)"
+      },
+      {
+        "command": "deep.serve",
+        "title": "DeepSeek: Serve — iniciar servidor PWA",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "deep.upgrade",
+        "title": "DeepSeek: Upgrade — actualizar CLI",
+        "icon": "$(cloud-download)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "deep.build",
+          "group": "deep@1",
+          "when": "explorerResourceIsFolder"
+        },
+        {
+          "command": "deep.update",
+          "group": "deep@2",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "deep.askSelection",
+          "group": "deep@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "deep.ask",
+          "group": "deep@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "deep.build",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "!isMac"
+      },
+      {
+        "command": "deep.ask",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      },
+      {
+        "command": "deep.askSelection",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "DeepSeek CLI",
+      "properties": {
+        "deepseek.deepPath": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta al ejecutable 'deep'. Si está vacío, se busca en PATH y ~/.local/bin."
+        },
+        "deepseek.defaultModel": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "enum": ["deepseek-chat", "deepseek-reasoner"],
+          "description": "Modelo por defecto para build/ask."
+        },
+        "deepseek.outputDir": {
+          "type": "string",
+          "default": "",
+          "description": "Directorio de salida para 'build'. Si está vacío usa el workspace actual."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
